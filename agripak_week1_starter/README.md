@@ -115,3 +115,38 @@ This means the scan did not identify a very high-correlation feature. It does **
 ## 10. Limitations and next steps
 
 This is a first-week baseline. Further work should include checking the meaning and timing of every input feature with the project mentor, reviewing class-specific errors, comparing additional models only after the data is trusted, and validating on genuinely unseen farms or seasons if such data is available.
+
+
+## 11. Week 2 — Model comparison and selection
+
+Week 2 compares five classifiers using stratified 5-fold cross-validation on the original Week 1 training split. The original held-out test split is kept unchanged and is used only for final test-set evaluation.
+
+Models:
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- Gradient Boosting
+- Support Vector Machine (`LinearSVC`)
+
+The cross-validation report includes mean and standard deviation for accuracy, precision, recall and F1. Precision, recall and F1 are calculated for positive class `1` (`low_yield_risk`).
+
+### Run Week 2
+
+```bash
+pip install -r requirements.txt
+python src/run_week2_comparison.py
+```
+
+### Week 2 outputs
+
+- `results/model_comparison.csv` — all five models' CV mean/std and held-out test scores.
+- `results/selection_summary.json` — selected model and selection rule.
+- `results/submission_summary.txt` — 2-sentence submission summary.
+- `results/README.md` — methodology, comparison, interpretation and model justification.
+- `models/selected_model.pkl` — fitted selected scikit-learn pipeline.
+
+### Selected model
+
+The Week 2 selection prioritizes mean cross-validation recall for class `1`, because missing a field that is genuinely at low-yield risk (a false negative) may be more costly than investigating a false alarm. Mean CV F1 and accuracy are tie-breakers. See `results/README.md` for the actual scores and full explanation.
+
+**Important:** This is an evaluation on the supplied dataset and fixed split, not a guarantee of performance on new farms or future seasons.
