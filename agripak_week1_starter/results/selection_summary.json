@@ -1,0 +1,24 @@
+{
+  "selected_model": "Gradient Boosting",
+  "selection_rule": "Highest mean 5-fold CV recall; CV F1 and accuracy are tie-breakers.",
+  "primary_metric": "recall",
+  "reason": "Recall for class 1 (low-yield risk) is prioritized because a false negative could leave a genuinely at-risk field unidentified. Precision and F1 are also reviewed to understand false alarms and the overall balance.",
+  "positive_class": 1,
+  "cv_folds": 5,
+  "cv_random_state": 42,
+  "sklearn_version": "1.8.0",
+  "selected_scores": {
+    "cv_accuracy_mean": 0.9193250000000001,
+    "cv_accuracy_std": 0.002652534165661222,
+    "test_accuracy": 0.9183,
+    "cv_precision_mean": 0.8886198754458748,
+    "cv_precision_std": 0.006974771536968218,
+    "test_precision": 0.8871572871572871,
+    "cv_recall_mean": 0.8798571428571428,
+    "cv_recall_std": 0.00783112575638045,
+    "test_recall": 0.8782857142857143,
+    "cv_f1_mean": 0.8841800351494339,
+    "cv_f1_std": 0.003826198356918183,
+    "test_f1": 0.8826992103374013
+  }
+}

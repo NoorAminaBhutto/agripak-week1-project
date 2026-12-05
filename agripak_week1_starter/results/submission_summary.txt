@@ -1,0 +1,2 @@
+Week 2 selected model: Gradient Boosting. It achieved 5-fold CV recall of 0.8799 ± 0.0078 and held-out test recall of 0.8783; recall was prioritized to reduce missed low-yield-risk fields.
+Its CV F1-score was 0.8842 ± 0.0038 and test F1-score was 0.8827, with test accuracy 0.9183. The original Week 1 train/test split was preserved.
